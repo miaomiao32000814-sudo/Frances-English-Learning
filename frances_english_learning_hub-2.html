@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b35">
+<title>Frances's English Learning Hub｜Coach Alex</title>
+<style>
+:root{--ink:#20312e;--muted:#687873;--green:#1d6b57;--mint:#e8f3ee;--line:#dce6e1;--paper:#fbfcfa;--gold:#d9a441}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:linear-gradient(130deg,#173b35,#28735d);color:white;padding:34px 20px 30px}
+.wrap{max-width:900px;margin:auto;padding:0 18px}header .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;opacity:.8}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.15;margin:10px 0}header p{margin:8px 0 0;color:#e1eee8}
+main{padding:24px 0 60px}.toprow{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:var(--mint);color:var(--green);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 5px 20px #183d3010}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:18px 0 8px}
+.sub{color:var(--muted);font-size:14px}.hero{background:#f0f6f2;border-radius:14px;padding:22px;margin:14px 0}
+.hero h2{font-size:27px}.hero p{margin:4px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:13px}
+.en{font-weight:650;color:#174f41}.quote{background:#f6f8f6;border-left:4px solid var(--green);padding:13px 16px;border-radius:8px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf1ee}.task:last-child{border:0}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);margin-top:4px}
+.progress{height:9px;background:#e9efeb;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--green);width:0%;transition:width .2s}
+button{border:0;border-radius:10px;background:var(--green);color:white;padding:10px 15px;font-size:14px;font-weight:650;cursor:pointer}
+button.secondary{background:#edf4f0;color:var(--green)}button:focus,input:focus{outline:3px solid #d7eadf}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+@media(max-width:600px){.card{padding:17px}th,td{font-size:14px;padding:8px 5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Your personal speaking practice space</div>
+<h1>Frances's English<br>Learning Hub</h1>
+<p>Coach Alex · 每天一點點，讓英文成為自然的溝通工具。</p>
+</div></header>
+<main class="wrap">
+<div class="toprow"><span class="pill">每日 40 分鐘｜循序漸進</span><span class="sub" id="today"></span></div>
+<section class="card">
+<h2>今日訓練計畫</h2>
+<p class="sub">依照「模仿 → 累積語塊 → 英文思考 → 情境對話 → 即興表達」安排。</p>
+<div id="lesson" class="hero">
+<span class="pill">Day 1 · Beginner</span>
+<h2>Let's Get to Know Each Other</h2>
+<p>主題：自然地與外國人認識、聊天</p>
+</div>
+<h3>1. 必學語塊</h3>
+<table><thead><tr><th>English</th><th>中文</th></tr></thead><tbody>
+<tr><td class="en">Nice to meet you.</td><td>很高興認識你。</td></tr>
+<tr><td class="en">What do you do?</td><td>你從事什麼工作？</td></tr>
+<tr><td class="en">How long have you been here?</td><td>你來這裡多久了？</td></tr>
+<tr><td class="en">What do you think about it?</td><td>你對這件事有什麼看法？</td></tr>
+<tr><td class="en">That's interesting!</td><td>那很有趣！</td></tr>
+</tbody></table>
+<h3>2. Shadowing 跟讀</h3>
+<div class="quote">“Hi, I'm Frances. I work in a medical engineering department at a hospital. I enjoy learning new things and meeting people from different countries.”</div>
+<p class="sub">先聽／讀懂內容，再逐句跟讀三次，最後模仿自然語速三次。可用手機錄音，比較自己的節奏與清晰度。</p>
+<h3>3. 情境對話</h3>
+<div class="quote"><b>Alex:</b> Hi Frances! How's your day going?<br><b>Frances:</b> Pretty good! How about yours?<br><b>Alex:</b> Not bad. What are you working on these days?<br><b>Frances:</b> I'm working on a medical automation project.</div>
+<h3>4. 即興口說挑戰</h3>
+<p><b>Can you introduce yourself in English?</b></p>
+<p class="sub">請用 5–8 句英文介紹自己。先試著直接說，不必追求完美；完成後把答案貼到 ChatGPT，請 Alex 幫妳修正。</p>
+<textarea id="answer" placeholder="Type your English introduction here..."></textarea>
+<div class="controls" style="margin-top:10px"><button onclick="copyAnswer()">複製回答</button><button class="secondary" onclick="clearAnswer()">清除</button><span id="copyMsg" class="sub" aria-live="polite"></span></div>
+</section>
+<section class="card">
+<h2>每日練習打卡</h2>
+<div class="toprow"><span class="sub">完成一項就勾選一項</span><b id="count">0 / 5</b></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="tasks">
+<label class="task"><input type="checkbox"><span><b>Shadowing 跟讀 10 分鐘</b><br><small class="sub">模仿發音、重音、語調及節奏。</small></span></label>
+<label class="task"><input type="checkbox"><span><b>學習 5 個自然英文語塊</b><br><small class="sub">每個語塊至少造 1–3 個自己的句子。</small></span></label>
+<label class="task"><input type="checkbox"><span><b>英文思考 5 分鐘</b><br><small class="sub">用英文描述眼前的人事物。</small></span></label>
+<label class="task"><input type="checkbox"><span><b>情境式對話 10 分鐘</b><br><small class="sub">練習接話、追問及回應。</small></span></label>
+<label class="task"><input type="checkbox"><span><b>即興回答及錄音 10 分鐘</b><br><small class="sub">回答問題並回聽自己的表現。</small></span></label>
+</div>
+<p class="sub">打卡紀錄保存在目前瀏覽器。換裝置或清除瀏覽資料後，紀錄可能不會保留。</p>
+</section>
+<section class="card">
+<h2>每週學習方向</h2>
+<table><tbody>
+<tr><td><b>週一</b></td><td>自我介紹、認識新朋友</td></tr>
+<tr><td><b>週二</b></td><td>日常生活、興趣與休閒</td></tr>
+<tr><td><b>週三</b></td><td>餐廳、購物與外出情境</td></tr>
+<tr><td><b>週四</b></td><td>職場寒暄與同事交流</td></tr>
+<tr><td><b>週五</b></td><td>介紹醫工室工作與專案</td></tr>
+<tr><td><b>週六</b></td><td>臨時提問、即興回答</td></tr>
+<tr><td><b>週日</b></td><td>複習、自由對話與每週回顧</td></tr>
+</tbody></table>
+<p class="sub">這是每週主題輪替表；每日完整教材與難度可由 Alex 在對話中依妳的練習狀況持續更新。</p>
+</section>
+<section class="card">
+<h2>學習原則</h2>
+<ul>
+<li>先求清楚、敢說，再逐步追求自然與精準。</li>
+<li>不要只背單字，要記整個常用語塊。</li>
+<li>每次練習都要實際開口，不只默讀。</li>
+<li>犯錯是訓練的一部分；修正後再說一次。</li>
+<li>每週回聽一次錄音，觀察流暢度與停頓是否改善。</li>
+</ul>
+</section>
+<footer>Made for Frances · Coach Alex · Keep showing up, one day at a time.</footer>
+</main>
+<script>
+const today=new Date();
+document.getElementById('today').textContent=today.toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+const dateKey='frances-english-'+today.toISOString().slice(0,10);
+const checks=[...document.querySelectorAll('#tasks input')];
+const saved=JSON.parse(localStorage.getItem(dateKey)||'[]');
+checks.forEach((c,i)=>{c.checked=!!saved[i];c.addEventListener('change',save)});
+function save(){const v=checks.map(c=>c.checked);localStorage.setItem(dateKey,JSON.stringify(v));const n=v.filter(Boolean).length;document.getElementById('count').textContent=n+' / 5';document.getElementById('bar').style.width=(n*20)+'%'}
+save();
+function copyAnswer(){const t=document.getElementById('answer');t.select();try{document.execCommand('copy');document.getElementById('copyMsg').textContent='已複製，貼到 ChatGPT 請 Alex 修正。'}catch(e){document.getElementById('copyMsg').textContent='請手動選取並複製。'}}
+function clearAnswer(){document.getElementById('answer').value='';document.getElementById('copyMsg').textContent=''}
+</script>
+</body></html>
